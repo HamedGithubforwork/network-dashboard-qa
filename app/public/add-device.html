@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Device</title>
+</head>
+<body>
+  <h1>Add Network Device</h1>
+
+  <label>Name:</label>
+  <input id="name" type="text">
+
+  <br><br>
+
+  <label>IP Address:</label>
+  <input id="ip" type="text">
+
+  <br><br>
+
+  <label>Type:</label>
+  <select id="type">
+    <option value="">Select type</option>
+    <option value="Router">Router</option>
+    <option value="Switch">Switch</option>
+    <option value="Firewall">Firewall</option>
+  </select>
+
+  <br><br>
+
+  <label>Status:</label>
+  <select id="status">
+    <option value="">Select status</option>
+    <option value="Online">Online</option>
+    <option value="Offline">Offline</option>
+  </select>
+
+  <br><br>
+
+  <button onclick="addDevice()">Add Device</button>
+
+  <p id="message"></p>
+
+  <br>
+
+  <a href="devices.html">Back to Devices</a>
+
+  <script>
+    async function addDevice() {
+      const name = document.getElementById("name").value;
+      const ip = document.getElementById("ip").value;
+      const type = document.getElementById("type").value;
+      const status = document.getElementById("status").value;
+      const message = document.getElementById("message");
+
+      if (!name || !ip || !type || !status) {
+        message.textContent = "All fields are required";
+        return;
+      }
+
+      const response = await fetch("/api/devices", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name, ip, type, status })
+      });
+
+      if (response.status === 201) {
+        message.textContent = "Device added successfully";
+      } else {
+        message.textContent = "Failed to add device";
+      }
+    }
+  </script>
+</body>
+</html>

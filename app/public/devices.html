@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Devices</title>
+</head>
+<body>
+  <h1>Network Devices</h1>
+
+  <a href="add-device.html">Add New Device</a>
+
+  <ul id="device-list"></ul>
+
+  <script>
+    async function loadDevices() {
+      const response = await fetch("/api/devices");
+      const devices = await response.json();
+
+      const list = document.getElementById("device-list");
+      list.innerHTML = "";
+
+      devices.forEach((device) => {
+        const item = document.createElement("li");
+        item.textContent = `${device.name} - ${device.ip} - ${device.type} - ${device.status}`;
+        list.appendChild(item);
+      });
+    }
+
+    loadDevices();
+  </script>
+</body>
+</html>
