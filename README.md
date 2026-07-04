@@ -2,7 +2,13 @@
 
 A mock network device dashboard built to practice UI and API test automation for a network automation platform.
 
-This project simulates a small network management dashboard with mock routers, switches, and firewalls. It includes automated UI tests with Playwright and API tests with PyTest and Python requests.
+This project simulates a small network management dashboard with mock routers, switches, and firewalls. It includes automated UI tests with Playwright and API tests with pytest and Python requests.
+
+## Test Summary
+
+- 14 automated tests total
+- 7 REST API tests using pytest and requests
+- 7 UI workflow tests using Playwright
 
 ## Features
 
@@ -12,7 +18,7 @@ This project simulates a small network management dashboard with mock routers, s
 * Mock router, switch, and firewall data
 * REST API endpoints for network devices
 * Automated UI testing with Playwright
-* Automated API testing with PyTest and requests
+* Automated API testing with pytest and requests
 
 ## Tech Stack
 
@@ -21,9 +27,10 @@ This project simulates a small network management dashboard with mock routers, s
 * Express
 * HTML
 * Python
-* PyTest
+* pytest
 * Playwright
-* Requests
+* requests
+* npm
 
 ## Project Structure
 
@@ -130,4 +137,4 @@ UI tests include:
 
 ## Purpose
 
-This project was created to practice QA automation for a network automation dashboard. It is relevant to UI QA, API testing, Python scripting, Playwright automation, PyTest, REST API validation, and mock network device testing.
+This project was created to practice QA automation for a network automation dashboard. It is relevant to UI QA, API testing, Python scripting, Playwright automation, pytest, REST API validation, and mock network device testing.
